@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aegis Risk Advisors</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+--bg:#F7F4EF;
+--text:#111111;
+--accent:#800000;
+--muted:#7a746c;
+--line:#1b1b1b;
+--card:rgba(255,255,255,0.45);
+}
+
+body{
+font-family:'Outfit',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+nav{
+position:fixed;
+top:0;
+left:0;
+right:0;
+z-index:1000;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:1rem 3rem;
+background:rgba(247,244,239,0.92);
+backdrop-filter:blur(12px);
+border-bottom:2px solid var(--line);
+}
+
+.logo{
+font-family:'Syne',sans-serif;
+font-size:1rem;
+font-weight:800;
+letter-spacing:-0.03em;
+}
+
+.nav-links{
+display:flex;
+gap:0.6rem;
+}
+
+.nav-links button{
+padding:0.7rem 1rem;
+background:transparent;
+border:2px solid transparent;
+font-weight:700;
+font-size:0.75rem;
+text-transform:uppercase;
+letter-spacing:0.12em;
+cursor:pointer;
+transition:0.2s;
+}
+
+.nav-links button:hover,
+.nav-links button.active{
+background:#111;
+color:white;
+border-color:#111;
+}
+
+.page{
+display:none;
+padding-top:90px;
+min-height:100vh;
+}
+
+.page.active{
+display:block;
+}
+
+.hero{
+display:grid;
+grid-template-columns:1fr 1fr;
+min-height:90vh;
+padding:4rem 3rem;
+border-bottom:2px solid var(--line);
+}
+
+.hero-left{
+padding-right:3rem;
+border-right:2px solid var(--line);
+}
+
+.hero-tag{
+font-size:0.72rem;
+text-transform:uppercase;
+letter-spacing:0.2em;
+font-weight:700;
+color:var(--accent);
+margin-bottom:2rem;
+}
+
+.hero h1{
+font-family:'Syne',sans-serif;
+font-size:clamp(4rem,7vw,6rem);
+line-height:0.95;
+margin-bottom:2rem;
+}
+
+.hero h1 span{
+color:var(--accent);
+}
+
+.hero p{
+font-size:1rem;
+line-height:1.9;
+max-width:520px;
+color:var(--muted);
+}
+
+.hero-buttons{
+display:flex;
+gap:1rem;
+margin-top:2rem;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:1rem 1.6rem;
+border:2px solid var(--line);
+font-weight:700;
+text-transform:uppercase;
+font-size:0.75rem;
+letter-spacing:0.1em;
+cursor:pointer;
+transition:0.2s;
+}
+
+.btn.dark{
+background:#111;
+color:white;
+}
+
+.btn.dark:hover{
+background:var(--accent);
+border-color:var(--accent);
+}
+
+.btn.light:hover{
+background:#111;
+color:white;
+}
+
+.hero-right{
+padding-left:3rem;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+}
+
+.big-stat{
+font-family:'Syne',sans-serif;
+font-size:6rem;
+color:#ddd4c9;
+line-height:1;
+}
+
+.stat-desc{
+margin-top:0.6rem;
+font-size:0.92rem;
+color:var(--muted);
+line-height:1.8;
+}
+
+.section{
+padding:4rem 3rem;
+border-bottom:2px solid var(--line);
+}
+
+.section-header{
+display:flex;
+justify-content:space-between;
+align-items:end;
+margin-bottom:3rem;
+}
+
+.section-header h2{
+font-family:'Syne',sans-serif;
+font-size:3rem;
+}
+
+.section-header span{
+font-size:0.75rem;
+text-transform:uppercase;
+letter-spacing:0.15em;
+font-weight:700;
+color:var(--muted);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:2rem;
+}
+
+.card{
+padding:2rem;
+border:2px solid var(--line);
+background:var(--card);
+backdrop-filter:blur(10px);
+transition:0.2s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card-number{
+font-family:'Syne',sans-serif;
+font-size:3rem;
+color:#d7cec3;
+margin-bottom:1rem;
+}
+
+.card h3{
+font-family:'Syne',sans-serif;
+margin-bottom:1rem;
+font-size:1.4rem;
+}
+
+.card p{
+line-height:1.8;
+color:var(--muted);
+}
+
+.price{
+margin-top:1.5rem;
+font-size:1.1rem;
+font-weight:700;
+color:var(--accent);
+}
+
+.dashboard-box,
+.contact-box{
+max-width:1100px;
+margin:auto;
+padding:3rem;
+border:2px solid var(--line);
+background:var(--card);
+}
+
+.form-row{
+margin-bottom:1.4rem;
+}
+
+.form-row label{
+display:block;
+margin-bottom:0.6rem;
+font-size:0.75rem;
+font-weight:700;
+text-transform:uppercase;
+letter-spacing:0.15em;
+color:var(--muted);
+}
+
+.form-row select,
+.form-row input,
+.form-row textarea{
+width:100%;
+padding:1rem;
+border:2px solid var(--line);
+background:white;
+font-family:'Outfit';
+font-size:0.95rem;
+}
+
+#risk-output{
+display:none;
+margin-top:2rem;
+padding:2rem;
+border:2px solid var(--line);
+background:white;
+}
+
+#risk-number{
+font-family:'Syne',sans-serif;
+font-size:5rem;
+color:var(--accent);
+line-height:1;
+margin-top:1rem;
+}
+
+.contact-grid{
+display:grid;
+grid-template-columns:1fr 1.2fr;
+gap:2rem;
+}
+
+.info-block{
+margin-bottom:2rem;
+}
+
+.info-block h4{
+font-size:0.75rem;
+text-transform:uppercase;
+letter-spacing:0.15em;
+margin-bottom:0.5rem;
+color:var(--muted);
+}
+
+.info-block p{
+font-size:1rem;
+line-height:1.8;
+}
+
+footer{
+padding:1.5rem 3rem;
+background:#111;
+color:white;
+text-align:center;
+font-size:0.82rem;
+}
+
+@media(max-width:900px){
+
+.hero,
+.grid,
+.contact-grid{
+grid-template-columns:1fr;
+}
+
+.hero-left{
+border-right:none;
+padding-right:0;
+margin-bottom:3rem;
+}
+
+.hero-right{
+padding-left:0;
+}
+
+nav{
+padding:1rem;
+flex-direction:column;
+gap:1rem;
+}
+
+.section,
+.hero{
+padding:2rem 1.2rem;
+}
+
+.dashboard-box,
+.contact-box{
+padding:1.5rem;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">Aegis Risk Advisors</div>
+
+<div class="nav-links">
+<button class="active" id="nav-home" onclick="showPage('home')">Home</button>
+<button id="nav-services" onclick="showPage('services')">Services</button>
+<button id="nav-dashboard" onclick="showPage('dashboard')">Dashboard</button>
+<button id="nav-contact" onclick="showPage('contact')">Contact Us</button>
+</div>
+</nav>
+
+<!-- HOME -->
+
+<section class="page active" id="page-home">
+
+<div class="hero">
+
+<div class="hero-left">
+
+<div class="hero-tag">
+Financial & Operational Risk Planning
+</div>
+
+<h1>
+Know your risk.<br>
+<span>Plan first.</span>
+</h1>
+
+<p>
+Aegis simplifies financial and operational risk for Pakistan's emerging middle class, freelancers, students, and small businesses with practical, affordable planning.
+</p>
+
+<div class="hero-buttons">
+<button class="btn dark" onclick="showPage('services')">View Services</button>
+<button class="btn light" onclick="showPage('dashboard')">Risk Dashboard</button>
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div>
+<div class="big-stat">48%</div>
+<div class="stat-desc">
+of emerging businesses struggle due to weak financial planning, unstable operations, and poor risk preparation.
+</div>
+
+<br><br>
+
+<div class="big-stat">85%</div>
+<div class="stat-desc">
+of freelancers work without structured emergency protection, income backup systems, or long-term financial planning.
+</div>
+
+<br><br>
+
+<div class="big-stat">72%</div>
+<div class="stat-desc">
+of households remain financially vulnerable because they lack sufficient emergency savings during unexpected situations.
+</div>
+
+</div>
+
+<p class="stat-desc">
+Aegis helps individuals, freelancers, families, and businesses prepare before financial and operational crises occur.
+</p>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<div class="section-header">
+<h2>Who We Help</h2>
+<span>Client Segments</span>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Freelancers</h3>
+<p>
+Supporting freelancers facing unstable income, inconsistent clients, international payment uncertainty, and currency fluctuations.
+</p>
+</div>
+
+<div class="card">
+<h3>Small Businesses</h3>
+<p>
+Helping startups and growing businesses reduce operational uncertainty, financial risk, and costly planning mistakes.
+</p>
+</div>
+
+<div class="card">
+<h3>Students & Young Professionals</h3>
+<p>
+Building early financial awareness, smarter decision-making habits, and long-term financial stability.
+</p>
+</div>
+
+<div class="card">
+<h3>Middle-Class Families</h3>
+<p>
+Helping families prepare for inflation, economic uncertainty, emergencies, and unexpected financial disruptions.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Aegis Risk Advisors · Karachi, Pakistan
+</footer>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="page" id="page-services">
+
+<div class="section">
+
+<div class="section-header">
+<h2>Services & Pricing</h2>
+<span>Consulting Solutions</span>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-number">01</div>
+<h3>Risk Score Basic</h3>
+<p>
+This service is designed for individuals who want a quick but structured understanding of their current financial and operational risk exposure. Clients complete a guided assessment questionnaire that evaluates savings stability, emergency preparedness, income security, digital protection, and future planning.
+<br><br>
+Aegis generates a personalized risk score along with practical recommendations that help clients identify weak areas before financial problems become serious. This service is ideal for students, freelancers, young professionals, and first-time planners.
+</p>
+<div class="price">PKR 1,000</div>
+</div>
+
+<div class="card">
+<div class="card-number">02</div>
+<h3>Personal Risk Planning</h3>
+<p>
+A complete personal risk planning service focused on helping clients create financial stability during uncertain economic conditions. This includes emergency preparedness planning, income protection strategies, budgeting guidance, and digital safety recommendations.
+<br><br>
+Clients receive a customized planning checklist and practical steps that can improve long-term financial resilience. This service is suitable for salaried professionals, freelancers, families, and individuals managing unstable income streams.
+</p>
+<div class="price">PKR 5,000</div>
+</div>
+
+<div class="card">
+<div class="card-number">03</div>
+<h3>Business Setup Risk Consulting</h3>
+<p>
+This consulting service helps entrepreneurs and startups identify potential risks before launching or scaling a business. Aegis reviews operational structure, estimated costs, location risks, income sustainability, market uncertainty, and possible failure points.
+<br><br>
+Clients receive strategic recommendations that improve decision-making and reduce avoidable financial mistakes during the early stages of business development. This service is especially useful for startups, online businesses, and first-time founders in Pakistan.
+</p>
+<div class="price">PKR 10,000</div>
+</div>
+
+<div class="card">
+<div class="card-number">04</div>
+<h3>Emergency & Crisis Planning</h3>
+<p>
+A premium advisory solution focused on preparing businesses and individuals for high-impact emergencies, financial disruptions, and operational crises. This service includes business continuity planning, disaster preparedness systems, emergency response frameworks, and structured mitigation strategies.
+<br><br>
+The objective is to help clients reduce losses, maintain operational stability, and respond effectively during unexpected situations. This service is recommended for established businesses, organizations, and high-responsibility professionals.
+</p>
+<div class="price">PKR 20,000</div>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Aegis Risk Advisors · Karachi, Pakistan
+</footer>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section class="page" id="page-dashboard">
+
+<div class="section">
+
+<div class="section-header">
+<h2>Risk Dashboard</h2>
+<span>10-Point Assessment</span>
+</div>
+
+<div class="dashboard-box">
+
+<div class="form-row">
+<label>Monthly Savings Stability</label>
+<select id="q1">
+<option value="1">Strong</option>
+<option value="2">Average</option>
+<option value="3">Weak</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>Emergency Fund Status</label>
+<select id="q2">
+<option value="1">6+ Months</option>
+<option value="2">1–3 Months</option>
+<option value="3">No Emergency Fund</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>Income Stability</label>
+<select id="q3">
+<option value="1">Stable</option>
+<option value="2">Uncertain</option>
+<option value="3">Highly Unstable</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>Debt Management</label>
+<select id="q4">
+<option value="1">Low Debt</option>
+<option value="2">Manageable Debt</option>
+<option value="3">High Debt</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>Digital Security Awareness</label>
+<select id="q5">
+<option value="1">Protected</option>
+<option value="2">Basic Protection</option>
+<option value="3">Unprotected</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>Business Backup Plan</label>
+<select id="q6">
+<option value="1">Prepared</option>
+<option value="2">Partial Backup</option>
+<option value="3">No Backup</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>Expense Control</label>
+<select id="q7">
+<option value="1">Well Managed</option>
+<option value="2">Moderate</option>
+<option value="3">Poorly Managed</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>Insurance Coverage</label>
+<select id="q8">
+<option value="1">Covered</option>
+<option value="2">Partial</option>
+<option value="3">No Coverage</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>Income Dependency</label>
+<select id="q9">
+<option value="1">Diversified</option>
+<option value="2">Moderate Dependency</option>
+<option value="3">Single Source</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>Future Financial Planning</label>
+<select id="q10">
+<option value="1">Strong Planning</option>
+<option value="2">Basic Planning</option>
+<option value="3">No Planning</option>
+</select>
+</div>
+
+<button class="btn dark" onclick="calculateRisk()">
+Generate Risk Score
+</button>
+
+<div id="risk-output">
+<h3>Your Risk Score</h3>
+<div id="risk-number">78</div>
+<p id="risk-text"></p>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Aegis Risk Advisors · Karachi, Pakistan
+</footer>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="page" id="page-contact">
+
+<div class="section">
+
+<div class="section-header">
+<h2>Contact Us</h2>
+<span>Remote Advisory</span>
+</div>
+
+<div class="contact-box">
+
+<div class="contact-grid">
+
+<div>
+
+<div class="info-block">
+<h4>Email</h4>
+<p>aegisriskadvisor@gmail.com</p>
+</div>
+
+<div class="info-block">
+<h4>Location</h4>
+<p>Karachi, Pakistan</p>
+</div>
+
+<div class="info-block">
+<h4>Consultation Model</h4>
+<p>Remote Consultations & Online Planning</p>
+</div>
+
+<div class="info-block">
+<h4>Business Hours</h4>
+<p>Monday — Saturday<br>10:00 AM — 7:00 PM</p>
+</div>
+
+</div>
+
+<div>
+
+<form action="mailto:aegisriskadvisor@gmail.com" method="post" enctype="text/plain">
+
+<div class="form-row">
+<label>Full Name</label>
+<input type="text" name="Client Name" required>
+</div>
+
+<div class="form-row">
+<label>Email Address</label>
+<input type="email" name="Client Email" required>
+</div>
+
+<div class="form-row">
+<label>Contact Number</label>
+<input type="text" name="Client Contact" required>
+</div>
+
+<div class="form-row">
+<label>Inquiry Type</label>
+<select name="Selected Service">
+<option>Risk Score Basic — PKR 1,000</option>
+<option>Personal Risk Planning — PKR 5,000</option>
+<option>Business Setup Risk Consulting — PKR 10,000</option>
+<option>Emergency & Crisis Planning — PKR 20,000</option>
+<option>Other Inquiry</option>
+</select>
+</div>
+
+<div class="form-row">
+<label>Inquiry Details</label>
+<textarea rows="5" name="Inquiry Message"></textarea>
+</div>
+
+<button type="submit" class="btn dark">
+Send Inquiry
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Aegis Risk Advisors · Karachi, Pakistan
+</footer>
+
+</section>
+
+<script>
+
+function showPage(id){
+
+document.querySelectorAll('.page').forEach(page=>{
+page.classList.remove('active');
+});
+
+
+document.querySelectorAll('.nav-links button').forEach(btn=>{
+btn.classList.remove('active');
+});
+
+
+document.getElementById('page-'+id).classList.add('active');
+document.getElementById('nav-'+id).classList.add('active');
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+}
+
+function calculateRisk(){
+
+let total = 0;
+
+for(let i=1;i<=10;i++){
+total += Number(document.getElementById('q'+i).value);
+}
+
+let score = 100 - ((total - 10) * 4);
+
+let text = '';
+
+if(score >= 80){
+text = 'Your current financial and operational risk exposure appears well controlled and manageable.';
+}
+
+else if(score >= 60){
+text = 'Moderate vulnerabilities detected. Strategic planning is recommended.';
+}
+
+else{
+text = 'High exposure detected. Immediate financial and operational planning is strongly advised.';
+}
+
+document.getElementById('risk-output').style.display='block';
+document.getElementById('risk-number').innerText = score;
+document.getElementById('risk-text').innerText = text;
+
+}
+
+</script>
+
+</body>
+</html>

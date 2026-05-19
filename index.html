@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aegis Risk Advisors</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+
+  <div class="cursor" id="cur"></div>
+  <div class="cursor-ring" id="ring"></div>
+
+  <nav>
+    <div class="menu-toggle" id="menuToggle">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="logo">
+      <a href="#" onclick="showPage('home'); return false;">
+
+        <img src="./assets/logo.png" alt="Logo" class="logo-img">
+
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+      <li><a onclick="showPage('services')" id="nav-services">Services</a></li>
+      <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+      <li><a onclick="showPage('calculator')" id="nav-calculator">Calculator</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══ HOME ══ -->
+
+  <div class="page active" id="page-home">
+
+    <section class="hero">
+      <div class="hero-left">
+        <div>
+          <div class="hero-tag">Pakistan's Risk Advisory</div>
+          <h1>Know<br>your risk.<br><span class="accent">Plan first.</span></h1>
+        </div>
+        <div class="hero-bottom">
+          <p class="hero-desc">Aegis simplifies financial and operational risk for small businesses, freelancers, and
+            individuals in Pakistan — with affordable, practical advice that actually makes sense.</p>
+          <div class="hero-ctas">
+            <button class="btn-fill" onclick="showPage('services')">View Services</button>
+            <button class="btn-outline" onclick="showPage('contact')">Book a Call</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div>
+          <div class="stat-block">
+            <div class="big-number">Free</div>
+            <div class="stat-label">Start with our free plan — no card needed</div>
+          </div>
+          <div class="stat-block">
+            <div class="big-number">10</div>
+            <div class="stat-label">Services, starting at Rs. 1,000/month</div>
+          </div>
+        </div>
+        <div class="hero-right-bottom">
+          <p class="market-note">Most people in Pakistan only act <strong>after</strong> a financial loss. Aegis helps
+            you plan <strong>before</strong> it happens — for the cost of a dinner out.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO WE SERVE -->
+    <div class="who-strip">
+      <div class="who-item">
+        <div class="who-label">01 — Segment</div>
+        <h4>Small Businesses & Shops</h4>
+        <p>Local businesses and startups that face operational risk with zero advisory support.</p>
+      </div>
+      <div class="who-item">
+        <div class="who-label">02 — Segment</div>
+        <h4>Freelancers</h4>
+        <p>Pakistan's growing gig economy — managing income gaps, savings risk, and insurance needs.</p>
+      </div>
+      <div class="who-item">
+        <div class="who-label">03 — Segment</div>
+        <h4>Middle-Class Families</h4>
+        <p>Households hit by inflation and currency risk, with no structured safety planning.</p>
+      </div>
+      <div class="who-item">
+        <div class="who-label">04 — Segment</div>
+        <h4>Students & Young Pros</h4>
+        <p>Building financial literacy before costly mistakes — the smartest time to start.</p>
+      </div>
+    </div>
+
+    <!-- PROBLEM BLOCK -->
+    <div class="problem-block">
+      <div class="problem-left">
+        <h2>The gap <span>no one</span> is filling.</h2>
+      </div>
+      <div class="problem-right">
+        <p>Most people in Pakistan don't understand risk — insurance, savings, business exposure — because no one has
+          explained it in a practical, affordable way. Existing services (banks, insurance agents) push products, not
+          protection.</p>
+        <p>Growing economic uncertainty — inflation, currency swings, global crises — makes this more urgent every year.
+          The freelance economy is booming with zero safety nets. A single crisis can wipe out years of work.</p>
+        <p>Aegis was built to solve this. Structured risk thinking, personalized advice, accessible pricing.</p>
+        <div class="problem-pills">
+          <span class="pill">Low risk awareness</span>
+          <span class="pill">No affordable advisory</span>
+          <span class="pill">React after losses</span>
+          <span class="pill">Growing uncertainty</span>
+          <span class="pill">Underserved market</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRICING -->
+    <div class="price-band">
+      <div class="section-head">
+        <h2>Simple pricing.</h2>
+        <span>Transparent — No hidden fees</span>
+      </div>
+      <div class="price-grid">
+        <!-- <div class="price-card">
+          <div class="tier-name">Free Plan</div>
+          <div class="price-big">Free</div>
+          <div class="price-note">No credit card · Always free</div>
+          <div class="price-feature">Basic risk checklist</div>
+          <div class="price-feature">Simple risk score on website</div>
+          <div class="price-feature">1× automated general advice report</div>
+        </div> -->
+        <div class="price-card">
+          <div class="tier-name">Risk Score Basic</div>
+          <div class="price-big"><sup>Rs.</sup>1,000</div>
+          <div class="price-note">per month · freelancers & micro-businesses</div>
+          <div class="price-feature">Basic risk assessment (questionnaire)</div>
+          <div class="price-feature">Risk score (Low / Medium / High)</div>
+          <div class="price-feature">General recommendations</div>
+          <!-- <div class="price-feature">Budget planner & checklist tools</div> -->
+        </div>
+        <div class="price-card featured">
+          <div class="hot-badge">Most Popular</div>
+          <div class="tier-name">Personal Risk Planing</div>
+          <div class="price-big"><sup>Rs.</sup>5,000</div>
+          <div class="price-note">per month · small businesses</div>
+          <div class="price-feature">Personal financial risk analysis</div>
+          <div class="price-feature">Emergency preparedness plan</div>
+          <div class="price-feature">Digital safety guidance</div>
+          <div class="price-feature">Customized checklist</div>
+        </div>
+        <div class="price-card">
+          <div class="tier-name">Business Setup Risk Consulting</div>
+          <div class="price-big"><sup>Rs.</sup>10,000</div>
+          <div class="price-note">per month · full risk management</div>
+          <div class="price-feature">Startup risk analysis report</div>
+          <div class="price-feature">Location + cost + operations risk review</div>
+          <div class="price-feature">Business failure risk identification</div>
+          <div class="price-feature">Strategy recommendations</div>
+        </div>
+
+        <div class="price-card">
+          <div class="tier-name">Emergency & Crisis Planning</div>
+          <div class="price-big"><sup>Rs.</sup>20,000</div>
+          <div class="price-note">per month · full risk management</div>
+          <div class="price-feature">Emergency response plan</div>
+          <div class="price-feature">Business continuity planning</div>
+          <div class="price-feature">Disaster preparedness system</div>
+          <div class="price-feature">Risk mitigation framework</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span class="f-logo"><span class="logo-dot"></span>Aegis Risk Advisors</span>
+      <span class="f-copy">© 2025 Aegis Risk Advisors · Karachi, Pakistan</span>
+    </footer>
+  </div>
+
+  <!-- ══ SERVICES ══ -->
+  <div class="page" id="page-services">
+
+    <div class="svc-hero">
+      <h2>Built for<br><span>real risk,</span><br>real people.</h2>
+      <p>A focused set of services designed specifically for the Pakistani market — affordable, practical, and delivered
+        on your schedule. No jargon. No unnecessary complexity.</p>
+    </div>
+
+    <!-- BASIC -->
+    <div class="basic-head">
+      <h3>All Services</h3>
+      <div class="badge-blue">4 Services</div>
+    </div>
+    <div class="svc-list">
+      <div class="svc-row">
+        <div class="svc-n">01</div>
+        <div class="svc-body">
+          <h4>Emergency & Crisis Planning</h4>
+          <p>Emergency fund planning and business survival strategies for low-sales periods and inflation. Be prepared
+            before a crisis hits, not scrambling during it.</p>
+        </div>
+        <div class="svc-price-area">
+          <div class="svc-price-tag">Basic+</div><span class="svc-arrow-icon">↗</span>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-n">02</div>
+        <div class="svc-body">
+          <h4>Personal Risk Planning</h4>
+          <p>Savings plans, income protection strategies, and future financial planning for individuals and freelancers.
+            Build a financial safety net that actually works for your situation.</p>
+        </div>
+        <div class="svc-price-area">
+          <div class="svc-price-tag">All Plans</div><span class="svc-arrow-icon">↗</span>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-n">03</div>
+        <div class="svc-body">
+          <h4>Business Setup Risk Consultation</h4>
+          <p>Identify risks before starting a business — cost planning, market risk analysis, and pre-launch risk
+            assessment. Start smart, not sorry.</p>
+        </div>
+        <div class="svc-price-area">
+          <div class="svc-price-tag">Standard+</div><span class="svc-arrow-icon">↗</span>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-n">04</div>
+        <div class="svc-body">
+          <h4>Risk Score Dashboard</h4>
+          <p>Input your data and instantly get a personalized Risk Score with tailored suggestions. An interactive
+            website tool that gives you a starting point — completely free.</p>
+        </div>
+        <div class="svc-price-area">
+          <div class="svc-price-tag">Free Feature</div><span class="svc-arrow-icon">↗</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="how-strip">
+      <div class="how-step">
+        <div class="how-num">01</div>
+        <h5>You reach out</h5>
+        <p>Contact us via WhatsApp, email, or this website — whichever is easiest for you.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">02</div>
+        <h5>We gather your data</h5>
+        <p>We collect your financial or business information securely and confidentially.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">03</div>
+        <h5>We analyze the risk</h5>
+        <p>Using structured advisory tools, we identify and prioritize your key risk exposures.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">04</div>
+        <h5>You get your report</h5>
+        <p>Clear report and personalized recommendations — delivered on your timeline.</p>
+      </div>
+    </div>
+
+    <footer>
+      <span class="f-logo"><span class="logo-dot"></span>Aegis Risk Advisors</span>
+      <span class="f-copy">© 2025 Aegis Risk Advisors · Karachi, Pakistan</span>
+    </footer>
+  </div>
+
+  <!-- ══ CONTACT ══ -->
+  <div class="page" id="page-contact">
+
+    <div class="contact-banner">
+      <div>
+        <h2>Let's talk about<br>your <span>risk.</span></h2>
+        <p>Every engagement starts with a conversation. Reach out via WhatsApp, email, or fill the form. We respond
+          within one business day.</p>
+      </div>
+      <!-- <button class="wa-big">
+        💬 Chat on WhatsApp
+        <span class="wa-num">+92 300 000 0000</span>
+      </button> -->
+    </div>
+
+    <div class="contact-main">
+      <div class="contact-sidebar">
+        <h3>Contact Details</h3>
+        <div class="c-detail">
+          <div class="c-detail-lbl">WhatsApp (Preferred)</div>
+          <div class="c-detail-val">+92 300 000 0000</div>
+          <div class="c-detail-sub">Fastest response channel</div>
+        </div>
+        <div class="c-detail">
+          <div class="c-detail-lbl">Email</div>
+          <div class="c-detail-val">hello@aegisrisk.pk</div>
+          <div class="c-detail-sub">For formal enquiries</div>
+        </div>
+        <div class="c-detail">
+          <div class="c-detail-lbl">Based in</div>
+          <div class="c-detail-val">Karachi, Pakistan</div>
+          <div class="c-detail-sub">Serving clients nationwide remotely</div>
+        </div>
+        <div class="c-detail">
+          <div class="c-detail-lbl">Response time</div>
+          <div class="c-detail-val">Within 1 business day</div>
+          <div class="c-detail-sub">Often much sooner on WhatsApp</div>
+        </div>
+        <div class="c-detail">
+          <div class="c-detail-lbl">Starting price</div>
+          <div class="c-detail-val">Free → Rs. 1,000/month</div>
+          <div class="c-detail-sub">Start free, upgrade when ready</div>
+        </div>
+      </div>
+
+      <form class="contact-form-area" id="contactForm">
+        <h3>Send an Enquiry</h3>
+        <p class="form-sub">
+          Tell us about your situation and we'll recommend the right service for you.
+        </p>
+
+        <div class="fgrid">
+          <div class="frow">
+            <label>First name</label>
+            <input type="text" name="first_name" placeholder="Ali">
+          </div>
+
+          <div class="frow">
+            <label>Last name</label>
+            <input type="text" name="last_name" placeholder="Ahmed">
+          </div>
+        </div>
+
+        <div class="frow">
+          <label>WhatsApp / Phone</label>
+          <input type="tel" name="phone" placeholder="+92 3XX XXXXXXX">
+        </div>
+
+        <div class="frow">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="you@example.com">
+        </div>
+
+        <div class="frow">
+          <label>I am a…</label>
+          <select name="profile">
+            <option value="" disabled selected>Select your profile</option>
+            <option>Small business owner</option>
+            <option>Freelancer</option>
+            <option>Middle-class individual / family</option>
+            <option>Student or young professional</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="frow">
+          <label>Message</label>
+          <textarea name="message" placeholder="Tell us your situation..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="fsub">
+          Send Enquiry →
+        </button>
+      </form>
+
+    </div>
+  </div>
+  <footer>
+    <span class="f-logo"><span class="logo-dot"></span>Aegis Risk Advisors</span>
+    <span class="f-copy">© 2025 Aegis Risk Advisors · Karachi, Pakistan</span>
+  </footer>
+  <!-- CONTACT PAGE CLOSED -->
+  <!-- ══ CALCULATOR PAGE ══ -->
+  <div class="page" id="page-calculator">
+
+    <div class="contact-banner">
+      <div>
+        <h2>Risk Score<br><span>Calculator</span></h2>
+        <p>Answer a few questions and get your instant risk level.</p>
+      </div>
+    </div>
+
+    <div class="contact-main">
+
+      <div class="contact-form-area">
+
+        <h3>Quick Risk Check</h3>
+
+        <div class="frow">
+          <label>Stable income?</label>
+          <select id="business">
+            <option value="0">Yes</option>
+            <option value="2">Somewhat</option>
+            <option value="4">No</option>
+          </select>
+        </div>
+
+        <div class="frow">
+          <label>Emergency savings?</label>
+          <select id="savings">
+            <option value="0">Yes</option>
+            <option value="2">Partial</option>
+            <option value="4">No</option>
+          </select>
+        </div>
+
+        <div class="frow">
+          <label>Personal safety secure?</label>
+          <select id="safety">
+            <option value="0">Yes</option>
+            <option value="2">Somewhat</option>
+            <option value="4">No</option>
+          </select>
+        </div>
+
+        <button class="submit-btn" onclick="calculateRisk()">
+          Calculate Risk →
+        </button>
+
+        <div id="result" style="margin-top:20px;font-weight:600;"></div>
+
+      </div>
+
+    </div>
+  </div>
+  <footer>
+    <span class="f-logo"><span class="logo-dot"></span>Aegis Risk Advisors</span>
+    <span class="f-copy">© 2025 Aegis Risk Advisors · Karachi, Pakistan</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+
+
+</body>
+
+</html>
